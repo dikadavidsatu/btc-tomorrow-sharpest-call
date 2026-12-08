@@ -25,6 +25,9 @@ CALL = (
 
 
 def main() -> None:
+    # Self-validation: the competition gate requires 1-400 chars.
+    if not 1 <= len(CALL) <= 400:
+        raise SystemExit(f"CALL length {len(CALL)} outside the 1-400 char gate")
     for out_dir in ("/output", os.path.join(os.getcwd(), "output")):
         os.makedirs(out_dir, exist_ok=True)
         with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
